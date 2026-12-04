@@ -1,4 +1,4 @@
-name: e2e
+name: e2e 测试
 
 on:
   pull_request:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   flow:
-    name: 'Sauce Demo flow (single test: login -> sort -> cart -> logout)'
+    name: 运行测试用例
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: 安装依赖
         run: npm ci
 
       - uses: actions/cache@v4
@@ -32,7 +32,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Restore timings history
+      - name: 恢复耗时历史
         uses: actions/cache/restore@v4
         with:
           path: .e2e/timings.json
@@ -41,10 +41,10 @@ jobs:
             e2e-timings-${{ github.ref_name }}-
             e2e-timings-main-
 
-      - name: Install browsers (chromium)
+      - name: 安装浏览器（chromium）
         run: npx e2e-web install chromium --with-deps
 
-      - name: Run tests listed in e2e-tests.txt
+      - name: 运行 e2e-tests.txt 中列出的用例
         run: |
           TESTS=$(grep -vE '^\s*(#|$)' e2e-tests.txt | tr '\n' ' ')
           if [ -z "$TESTS" ]; then
@@ -57,14 +57,14 @@ jobs:
           OPENAI_COMPATIBLE_API_KEY: ${{ secrets.OPENAI_COMPATIBLE_API_KEY }}
           OPENAI_COMPATIBLE_MODEL: ${{ secrets.OPENAI_COMPATIBLE_MODEL }}
 
-      - name: Save timings history
+      - name: 保存耗时历史
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
           path: .e2e/timings.json
           key: e2e-timings-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Upload report
+      - name: 上传报告
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
