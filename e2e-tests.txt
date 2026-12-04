@@ -1,0 +1,8 @@
+# CI 要跑的用例清单 —— workflow 读取本文件，每行一条 e2e run 参数（空格分隔）。
+# # 开头是注释，空行忽略。修改本文件后 git push 即可，无需改 YAML。
+#
+# 示例：
+#   tests/saucedemo.e2e.ts                          ← 跑整个文件
+#   tests/saucedemo.e2e.ts --grep 登录后按名称降序   ← 只跑匹配标题的用例
+#   tests/**/*.e2e.ts                               ← glob
+tests/saucedemo.e2e.ts --grep 登录后按名称降序

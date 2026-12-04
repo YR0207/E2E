@@ -44,8 +44,14 @@ jobs:
       - name: Install browsers (chromium)
         run: npx e2e-web install chromium --with-deps
 
-      - name: Run the flow test only
-        run: npx e2e run tests/saucedemo.e2e.ts --target saucedemo --grep "登录后按名称降序" --reporter list,junit
+      - name: Run tests listed in e2e-tests.txt
+        run: |
+          TESTS=$(grep -vE '^\s*(#|$)' e2e-tests.txt | tr '\n' ' ')
+          if [ -z "$TESTS" ]; then
+            echo "::error file=e2e-tests.txt::no tests listed"
+            exit 1
+          fi
+          npx e2e run $TESTS --target saucedemo --reporter list,junit
         env:
           OPENAI_COMPATIBLE_BASE_URL: ${{ secrets.OPENAI_COMPATIBLE_BASE_URL }}
           OPENAI_COMPATIBLE_API_KEY: ${{ secrets.OPENAI_COMPATIBLE_API_KEY }}
