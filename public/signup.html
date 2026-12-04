@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Demo — Sign up</title>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/signup.html">Sign up</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Create your account</h1>
+    <form id="signup-form" novalidate>
+      <p>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" />
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+      </p>
+      <button type="submit" id="submit">Create account</button>
+      <p id="form-error" role="alert" hidden></p>
+    </form>
+    <section id="welcome" hidden aria-live="polite">
+      <h2>Welcome, <span id="welcome-name"></span>!</h2>
+      <p>Your free trial starts today.</p>
+      <p><a href="/dashboard.html">Go to your dashboard</a></p>
+    </section>
+  </main>
+  <script src="/signup.js"></script>
+</body>
+</html>
